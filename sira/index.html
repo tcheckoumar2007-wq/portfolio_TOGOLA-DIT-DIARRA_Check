@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sira : une adresse pour chaque lieu</title>
+<meta name="description" content="Sira transforme les repères du quotidien en une adresse simple à partager. Application gratuite et collaborative, phase pilote à Bamako en 2027–2028.">
+<meta property="og:title" content="Sira : une adresse pour chaque lieu">
+<meta property="og:description" content="Sira transforme les repères du quotidien en une adresse simple à partager. Phase pilote à Bamako en 2027–2028.">
+<meta property="og:image" content="assets/video-affiche.jpg">
+<meta name="theme-color" content="#1B8B5A">
+<style>
+@font-face { font-family: "Geist"; src: url("assets/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --vert: #1B8B5A; --vert-pale: #E8F5EE; --fond: #F4F7F5; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: Geist, system-ui, -apple-system, "Segoe UI", sans-serif; color: #000; background: #fff; line-height: 1.5; font-size: 17px; }
+img, video { max-width: 100%; display: block; }
+a { color: var(--vert); }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -0.03em; margin: 0; }
+h2 { font-size: clamp(30px, 5vw, 46px); font-weight: 750; }
+section { padding: 72px 0; }
+
+/* Ouverture */
+.hero { background: var(--vert); color: #fff; padding: 28px 0 0; overflow: hidden; }
+.hero .logo { width: 104px; height: auto; }
+.hero-grid { display: grid; gap: 36px; padding-top: 56px; align-items: end; }
+.hero h1 { font-size: clamp(46px, 9vw, 84px); font-weight: 750; letter-spacing: -0.045em; line-height: 0.98; }
+.hero p.chapo { font-size: clamp(18px, 2.4vw, 21px); max-width: 30em; margin: 22px 0 0; }
+.hero .pilote { display: inline-block; margin-top: 26px; padding: 8px 16px; border: 1.5px solid #fff; border-radius: 999px; font-size: 15px; font-weight: 600; }
+.telephone { justify-self: center; width: 250px; padding: 9px; border-radius: 42px 42px 0 0; background: #000; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+.telephone img { border-radius: 33px 33px 0 0; width: 100%; height: 420px; object-fit: cover; object-position: top; }
+@media (min-width: 860px) { .hero-grid { grid-template-columns: 1.3fr 1fr; padding-top: 72px; } .hero-texte { padding-bottom: 80px; } .telephone { width: 290px; } .telephone img { height: 520px; } }
+
+/* Vidéo */
+.video video { width: 100%; border-radius: 22px; background: #000; aspect-ratio: 16 / 9; }
+.video h2 { margin-bottom: 26px; }
+
+/* Repères */
+.reperes { background: var(--fond); }
+.reperes blockquote { margin: 26px 0 0; font-size: clamp(22px, 3.4vw, 32px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; max-width: 24em; }
+.reperes p { max-width: 38em; margin: 22px 0 0; font-size: 18px; }
+
+/* Étapes */
+.etapes ol { list-style: none; padding: 0; margin: 36px 0 0; display: grid; gap: 28px; counter-reset: e; }
+@media (min-width: 760px) { .etapes ol { grid-template-columns: repeat(3, 1fr); } }
+.etapes li { counter-increment: e; }
+.etapes li::before { content: counter(e); display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 2.5px solid var(--vert); color: var(--vert); font-weight: 700; font-size: 22px; margin-bottom: 16px; }
+.etapes h3 { font-size: 24px; font-weight: 700; }
+.etapes p { margin: 8px 0 0; }
+
+/* Adresse */
+.adresse { background: var(--fond); }
+.code { margin-top: 32px; padding: 22px 24px; background: #fff; border-radius: 20px; font-size: clamp(17px, 3.2vw, 30px); font-weight: 750; letter-spacing: -0.01em; overflow-wrap: anywhere; box-shadow: 0 14px 40px rgba(17,60,40,0.08); }
+.code span { color: var(--vert); }
+.parts { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.parts li { background: #fff; border-radius: 16px; padding: 16px 18px; }
+.parts b { display: block; font-size: 20px; color: var(--vert); }
+.adresse p.note { margin: 24px 0 0; max-width: 40em; }
+
+/* Bénéfices */
+.benefices ul { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .benefices ul { grid-template-columns: repeat(3, 1fr); } }
+.benefices li { background: var(--fond); border-radius: 22px; padding: 26px; }
+.benefices svg { width: 44px; height: 44px; padding: 9px; border-radius: 14px; background: var(--vert); stroke: #fff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.benefices h3 { margin-top: 18px; font-size: 22px; font-weight: 700; }
+.benefices p { margin: 8px 0 0; }
+
+/* Pays */
+.pays { background: var(--vert); color: #fff; }
+.pays ul { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.pays li { padding: 9px 16px; border: 1.5px solid rgba(255,255,255,0.7); border-radius: 999px; font-weight: 600; }
+.pays li.mali { background: #fff; color: var(--vert); border-color: #fff; }
+.pays p { margin: 26px 0 0; max-width: 38em; font-size: 18px; }
+
+/* Contact */
+.contact .grille { display: grid; gap: 28px; margin-top: 30px; }
+@media (min-width: 760px) { .contact .grille { grid-template-columns: 1fr 1fr; } }
+.contact .carte { background: var(--fond); border-radius: 22px; padding: 26px; }
+.contact h3 { font-size: 22px; }
+.contact p { margin: 8px 0 0; }
+.bouton { display: inline-block; margin-top: 16px; padding: 13px 22px; border-radius: 999px; background: var(--vert); color: #fff; font-weight: 650; text-decoration: none; transition: transform 160ms cubic-bezier(0.23,1,0.32,1); }
+.bouton:active { transform: scale(0.97); }
+.bouton.noir { background: #000; }
+footer { padding: 28px 0 40px; font-size: 14px; border-top: 1px solid #ddd; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+:focus-visible { outline: 3px solid var(--vert); outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="assets/sira-logo-horizontal-blanc.svg" alt="Sira" width="104" height="43">
+    <div class="hero-grid">
+      <div class="hero-texte">
+        <h1>On se repère autrement.</h1>
+        <p class="chapo">Sira transforme les repères du quotidien en une adresse simple à partager. Une application gratuite et collaborative, pensée pour l'Afrique subsaharienne.</p>
+        <span class="pilote">Phase pilote à Bamako en 2027–2028</span>
+      </div>
+      <div class="telephone"><img src="assets/app-carte-bamako.jpg" alt="L'application Sira affichant la carte de Bamako" width="480" height="1040"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="video">
+    <div class="wrap">
+      <h2>Sira en 40 secondes</h2>
+      <video controls playsinline preload="metadata" poster="assets/video-affiche.jpg">
+        <source src="assets/sira-presentation.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section class="reperes">
+    <div class="wrap">
+      <h2>Ici, on se repère avec les lieux et les gens.</h2>
+      <blockquote>« Derrière la mosquée, après la boutique de Fanta, le portail vert. »</blockquote>
+      <p>Ces repères fonctionnent très bien entre voisins. Mais pour un livreur, un taxi ou une ambulance qui ne connaît pas le quartier, ils sont difficiles à suivre. Sira part de cette réalité au lieu de copier un modèle venu d'ailleurs : chaque lieu reçoit une adresse claire, qu'on envoie en un message.</p>
+      <p>En bambara, <i>sira</i> veut dire « le chemin ».</p>
+    </div>
+  </section>
+
+  <section class="etapes">
+    <div class="wrap">
+      <h2>Comment ça marche</h2>
+      <ol>
+        <li><h3>Ajoutez votre lieu</h3><p>Maison, boutique, clinique : vous placez un point sur la carte.</p></li>
+        <li><h3>Recevez votre adresse</h3><p>Sira lui donne une adresse unique, rattachée à votre commune.</p></li>
+        <li><h3>Partagez-la</h3><p>Par message : le livreur, le taxi ou les secours arrivent à la bonne porte.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="adresse">
+    <div class="wrap">
+      <h2>Une adresse Sira, pièce par pièce</h2>
+      <p class="code"><span>4821</span>-CommuneVI-ML090106-Bamako-Bamako-Mali</p>
+      <ul class="parts">
+        <li><b>4821</b>Le numéro unique du lieu</li>
+        <li><b>CommuneVI</b>La commune</li>
+        <li><b>ML090106</b>Le code officiel de la commune</li>
+        <li><b>Bamako</b>Le cercle</li>
+        <li><b>Bamako</b>La région</li>
+        <li><b>Mali</b>Le pays</li>
+      </ul>
+      <p class="note">Un numéro unique, puis le découpage officiel du pays, du plus précis au plus large. L'adresse reste lisible par tout le monde, et chaque lieu est retrouvé sans ambiguïté.</p>
+    </div>
+  </section>
+
+  <section class="benefices">
+    <div class="wrap">
+      <h2>Ce que ça change</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-4"/><path d="M6 14l3-5h3"/></svg><h3>Des livraisons qui arrivent</h3><p>Moins d'appels pour expliquer le chemin, moins de colis perdus.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg><h3>Des commerces faciles à trouver</h3><p>Chaque boutique, pharmacie ou clinique a sa place sur la carte.</p></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M12 10v4"/><path d="M10 12h4"/></svg><h3>Des secours plus rapides</h3><p>Une adresse précise, c'est du temps gagné quand chaque minute compte.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pays">
+    <div class="wrap">
+      <h2>Onze pays couverts</h2>
+      <ul>
+        <li class="mali">Mali</li><li>Togo</li><li>Sénégal</li><li>Burkina Faso</li><li>Niger</li><li>Guinée</li><li>Mauritanie</li><li>Cameroun</li><li>Centrafrique</li><li>Madagascar</li><li>Comores</li>
+      </ul>
+      <p>La première phase pilote aura lieu à Bamako en 2027–2028. L'application est gratuite et collaborative : chacun ajoute son lieu, et la carte s'enrichit avec tout le monde.</p>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <h2>Suivre le projet</h2>
+      <div class="grille">
+        <div class="carte">
+          <h3>Sur TikTok</h3>
+          <p>Les coulisses du projet, en vidéo.</p>
+          <a class="bouton noir" href="https://www.tiktok.com/@cfl0020">@cfl0020</a>
+        </div>
+        <div class="carte">
+          <h3>Nous écrire</h3>
+          <p>Partenaire, commerce, association ou simple curieux : parlons-en.</p>
+          <a class="bouton" href="mailto:contact.sira.maps@gmail.com">contact.sira.maps@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Sira, fondée par Cheick Togola</span>
+    <a href="../index.html">Portfolio de Cheick Togola</a>
+  </div>
+</footer>
+</body>
+</html>
