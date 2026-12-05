@@ -76,7 +76,7 @@ section { padding: 72px 0; }
 
 /* Contact */
 .contact .grille { display: grid; gap: 28px; margin-top: 30px; }
-@media (min-width: 760px) { .contact .grille { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 760px) { .contact .grille { grid-template-columns: repeat(3, 1fr); } }
 .contact .carte { background: var(--fond); border-radius: 22px; padding: 26px; }
 .contact h3 { font-size: 22px; }
 .contact p { margin: 8px 0 0; }
@@ -175,6 +175,11 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: s
     <div class="wrap">
       <h2>Suivre le projet</h2>
       <div class="grille">
+        <div class="carte">
+          <h3>Donnez votre avis</h3>
+          <p>2 minutes pour nous aider à construire Sira. Réponses anonymes.</p>
+          <a class="bouton" href="https://docs.google.com/forms/d/e/1FAIpQLSfnVYsywQ2QT8U0A4Hj68Vxw7BZ04BXtWjAL6Z8MTbZbeVUmg/viewform">Répondre au questionnaire</a>
+        </div>
         <div class="carte">
           <h3>Sur TikTok</h3>
           <p>Les coulisses du projet, en vidéo.</p>
